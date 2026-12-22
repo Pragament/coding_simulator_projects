@@ -8,6 +8,12 @@ Match complementary fractions to make a whole. This manual organises the supplie
 
 ## Overview
 
+### Quick How-to-Play Infographic
+
+<img src="images/safari-fractions-how-to-play.png" alt="Safari Fractions quick guide: make pairs adding to one; draw, pair and discard in Whole-in-One; spot adjacent complements in Deck of Discovery; match hand cards to a four-by-four grid in Memory Safari." loading="lazy" style="max-width: 100%; height: auto;">
+
+[Open or download the infographic](images/safari-fractions-how-to-play.png)
+
 | Feature | Specification |
 | --- | --- |
 | Age | 8+ years |
