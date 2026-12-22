@@ -31,7 +31,6 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 
 | Learning Website | What It’s For |
 | --- | --- |
-| **[Safari Fractions: 3-in-1 Card Game](?file=safari-fractions.md)** | Make whole pairs through strategy, snap, and memory games |
 | **[Design Offline Educational Board & Card Games](?file=offline-educational-game-design.html)** | Easy interactive guide with Rule Sheet builder, 3 Class 8 student-made games (+ Answer Keys), 4 sample PDFs & competition rubric |
 | **[Python Lab Activities: Classes 6, 7 & 8](?file=python-lab-activities-classes-6-8.md)** | Class-wise programming exercises for independent practice |
 | **[HTML Studio: Create, Save & Share Webpages](?file=html-studio-guide.md)** | Paste AI-generated HTML, preview your page, save to your school cloud, and share a link or QR code |
