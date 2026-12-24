@@ -69,7 +69,7 @@ section{margin-bottom:28px;scroll-margin-top:20px}.panel{background:white;border
       <li><strong>Explain:</strong> Tell a partner what changed and what stayed the same.</li>
     </ol>
     <p><strong>Next challenge:</strong> Turn Reach 20 into a different target game. Find every rule that depends on the target, including the win check, the “too high” check, and the instructions on the page. Test both a win and a loss.</p>
-    <p class="note"><strong>Stay in Blockly while learning.</strong> <strong>View JavaScript</strong> lets you look at generated code and return to blocks. Choosing <strong>Edit JavaScript</strong> asks for confirmation and disables Blockly for the rest of that page session—even if you load another sample. Save source changes before reloading.</p>
+    <p class="note"><strong>Stay in Blockly while learning.</strong> <strong>View JavaScript</strong> lets you look at generated code and return to blocks. Choosing <strong>Edit JavaScript</strong> asks for confirmation and disables Blockly for the rest of that page session—even if you load another sample. Save your complete project before reloading. After reloading, reopen it to restore your saved blocks.</p>
   </section>
 
   <section class="panel quiz" aria-labelledby="quiz-title">
@@ -80,8 +80,26 @@ section{margin-bottom:28px;scroll-margin-top:20px}.panel{background:white;border
 
   <section class="panel" id="save">
     <h2>Keep your work</h2>
-    <p><strong>Important:</strong> saved projects, downloaded files, and share snapshots keep the HTML, CSS, and JavaScript source. They currently <strong>do not keep your edited Blockly workspace</strong>.</p>
-    <ul><li>Save a source copy of changes you want to keep before loading another sample or reloading the page.</li><li>A sample link opens the <strong>original</strong> blocks, not your changed version.</li><li>Take a screenshot of your changed blocks if you want a visual record; it is not a reloadable block file.</li></ul>
+    <p class="note good"><strong>Your edited blocks can now be saved!</strong> Use <strong>Save to cloud</strong> or <strong>Files → Save project</strong> to keep the blocks, HTML, CSS, and JavaScript together.</p>
+    <h3>☁️ Save in your school cloud</h3>
+    <ol class="steps">
+      <li>Sign in to your school account and open <strong>My cloud</strong>.</li>
+      <li>Use <strong>Save as new copy</strong> for a separate project, or <strong>Save to cloud</strong> to update the linked project. Wait for the saved message.</li>
+      <li>Later, open the project from <strong>My cloud</strong>. Your edited blocks return, provided you have not enabled direct JavaScript editing in that page session.</li>
+    </ol>
+    <h3>💾 Keep a complete project file</h3>
+    <ol class="steps">
+      <li>Choose <strong>Files → Save project</strong>.</li>
+      <li>Keep the downloaded <code>.htmlstudio.json</code> file. It contains your source files and editable block workspace.</li>
+      <li>Choose <strong>Files → Open project</strong> to reopen it. Ask a teacher for help finding your Downloads folder if needed.</li>
+    </ol>
+    <p>You can save the blocks while viewing generated JavaScript or editing HTML/CSS. The latest block changes are included.</p>
+    <details><summary>Which links and files keep my blocks?</summary><ul>
+      <li><strong>Cloud project or complete project file:</strong> keeps your edited blocks and source together while you remain in Blockly mode.</li>
+      <li><strong>Individual-file Save or shared code snapshot:</strong> keeps source only, not an editable block workspace.</li>
+      <li><strong>Sample link:</strong> loads the original sample blocks, not your changes.</li>
+    </ul></details>
+    <p class="note"><strong>After Edit JavaScript:</strong> complete project saves keep the text-editing mode and omit the old blocks. Reopening that project enables direct JavaScript editing. To keep an editable block version, save a separate project copy <strong>before</strong> switching modes.</p>
     <a class="button secondary" href="?file=html-studio-guide.md" target="_top">Read the saving &amp; sharing guide →</a>
   </section>
 
@@ -96,8 +114,9 @@ section{margin-bottom:28px;scroll-margin-top:20px}.panel{background:white;border
   </section>
 
   <section><h2>Stuck? Try these checks</h2>
-    <details><summary>I cannot find the blocks.</summary><p>Open <code>script.js</code>. In Samples, choose a card marked <strong>Blockly · Editable blocks</strong> and <strong>Load in Blockly</strong>. If you chose Edit JavaScript earlier, save your source and reload for a new session.</p></details>
+    <details><summary>I cannot find the blocks.</summary><p>Open <code>script.js</code>. In Samples, choose a card marked <strong>Blockly · Editable blocks</strong> and <strong>Load in Blockly</strong>. If you chose Edit JavaScript earlier, save your work and reload for a new session. Reopen a previously saved Blockly project to recover its saved blocks; a project saved after switching to text editing opens as text.</p></details>
     <details><summary>The game no longer accepts my moves.</summary><p>These samples stop after a win or loss. Press the game's <strong>Restart</strong> button.</p></details>
+    <details><summary>A saved project opens as text instead of blocks.</summary><p>It may be an older source-only project or one saved after choosing <strong>Edit JavaScript</strong>. If Blockly cannot load or the workspace is invalid, the app keeps the saved JavaScript and explains the fallback. Check your connection and read the message before changing anything.</p></details>
     <details><summary>My blocks are outside the visible area.</summary><p>Drag or scroll around the workspace and use its zoom controls. Be careful with the trashcan: it deletes blocks.</p></details>
     <details><summary>I changed a block but the message looks wrong.</summary><p>Check that the blocks connect and that the Page block's element ID matches the HTML. Ask your teacher to help check the condition. Change one thing at a time.</p></details>
   </section>
