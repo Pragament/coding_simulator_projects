@@ -9,8 +9,8 @@
       --bg: #f6faf6;
       --surface: #ffffff;
       --ink: #17241d;
-      --muted: #52655a;
-      --line: #d7e5dc;
+      --muted: #506358;
+      --line: #d4e3d9;
       --green: #1f8f5f;
       --green-dark: #166b47;
       --green-soft: #e4f6ec;
@@ -36,7 +36,7 @@
         radial-gradient(circle at 8% 4%, #daf3e4 0, transparent 28%),
         radial-gradient(circle at 92% 10%, #fef3c7 0, transparent 24%),
         var(--bg);
-      line-height: 1.58;
+      line-height: 1.62;
     }
 
     /* Sticky Topbar */
@@ -44,12 +44,12 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1060px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -76,14 +76,14 @@
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
     .nav-pills a {
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -96,12 +96,26 @@
     }
 
     main {
-      max-width: 1060px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 20px 16px 64px;
     }
 
-    /* Hero */
+    /* Keyboard key visual */
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f1f5f2;
+      border: 1px solid #b6c8bc;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    /* Hero + Teacher Welcome */
     .hero {
       background: linear-gradient(135deg, #ffffff 0%, #eef9f2 100%);
       border: 1px solid var(--line);
@@ -124,16 +138,49 @@
     .hero h1 {
       margin: 0 0 8px;
       font-size: clamp(24px, 4vw, 34px);
-      line-height: 1.18;
+      line-height: 1.2;
     }
-    .hero p {
+    .hero-intro {
       margin: 0 0 16px;
       max-width: 68ch;
       color: var(--muted);
       font-size: 15.5px;
     }
 
-    /* 3-way compare strip */
+    .teacher-welcome {
+      background: #fffdf4;
+      border: 2px solid #f6d57a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .teacher-welcome h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #92400e;
+    }
+    .teacher-welcome ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+    .teacher-welcome li + li { margin-top: 5px; }
+
+    .howto-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .howto-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+    }
+    .howto-card strong { display: block; color: var(--green-dark); margin-bottom: 2px; }
+
     .compare-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -143,7 +190,7 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
     }
     .cmp-card.bad { border-color: #fecdd3; background: #fff7f8; }
     .cmp-card.good { border-color: #86efac; background: #f2fdf6; }
@@ -153,11 +200,11 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .cmp-card.bad .cmp-tag { background: var(--rose-soft); color: var(--rose); }
     .cmp-card.good .cmp-tag { background: var(--green-soft); color: var(--green-dark); }
-    .cmp-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .cmp-card h3 { margin: 0 0 3px; font-size: 15px; }
     .cmp-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
     /* Sections */
@@ -168,29 +215,42 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 22px;
-      scroll-margin-top: 76px;
+      scroll-margin-top: 78px;
     }
-    .sec-head {
+    .step-badge-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 6px;
     }
-    .sec-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+    .step-tag {
+      display: inline-block;
       background: var(--green);
       color: #fff;
       font-weight: 800;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .sec-head h2 { margin: 0; font-size: clamp(19px, 3vw, 23px); line-height: 1.25; }
-    .sec-sub { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+    .step-tag.recommended { background: var(--violet); }
+    .step-tag.optional { background: var(--blue); }
+    .sec-title {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 3vw, 23px);
+      line-height: 1.25;
+    }
+    .teacher-tip {
+      background: #f0f9ff;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #0c4a6e;
+    }
+    .sec-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
 
     /* Live Mini-Game Demo */
     .demo-wrap {
@@ -203,11 +263,7 @@
       border-radius: 16px;
       padding: 16px;
     }
-    .game-stage {
-      position: relative;
-      width: 320px;
-      max-width: 100%;
-    }
+    .game-stage { width: 320px; max-width: 100%; }
     canvas#miniGame {
       display: block;
       width: 100%;
@@ -218,7 +274,7 @@
     }
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 44px);
+      grid-template-columns: repeat(3, 46px);
       gap: 5px;
       justify-content: center;
       margin-top: 10px;
@@ -235,12 +291,7 @@
     }
     .dpad button:active { background: var(--green-soft); }
     .dpad .empty { visibility: hidden; }
-    .demo-hud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .demo-hud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .hud-pill {
       font-size: 12.5px;
       font-weight: 800;
@@ -249,6 +300,12 @@
       background: #fff;
       border: 1px solid var(--line);
     }
+    .mini-steps {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .mini-steps li + li { margin-top: 4px; }
     .gate-box {
       margin-top: 10px;
       background: #fff;
@@ -273,73 +330,143 @@
     .gate-opts button:hover { border-color: var(--green); background: var(--green-soft); }
     .gate-msg { margin-top: 8px; font-size: 13px; font-weight: 700; }
 
-    /* Game Idea Cards */
-    .ideas-grid {
+    /* Modular Game Coach Section */
+    .coach-box {
+      border: 2px solid #c4b5fd;
+      background: linear-gradient(180deg, #faf8ff 0%, #f4f1ff 100%);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .coach-modules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mod-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid #d4cbfa;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mod-check input { accent-color: var(--violet); width: 15px; height: 15px; }
+    .prompt-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 0 0 12px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1.5px solid #d4cbfa;
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .preview-chat {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .preview-chat-title {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--violet);
+    }
+    .chat-list { display: flex; flex-direction: column; gap: 8px; }
+    .bubble {
+      max-width: 90%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 13.2px;
+    }
+    .bubble.ai {
+      align-self: flex-start;
+      background: #f3f6f4;
+      border: 1px solid var(--line);
+    }
+    .bubble.you {
+      align-self: flex-end;
+      background: var(--green-soft);
+      border: 1px solid #bfe3ca;
+    }
+    .bubble b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: block; margin-bottom: 2px; }
+
+    /* Step 3: HTML Studio Run Guide */
+    .run-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
-    .idea-card {
+    .run-card {
       border: 1.5px solid var(--line);
       border-radius: 14px;
       padding: 14px;
       background: #fcfefd;
+    }
+    .run-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .run-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .run-card p { margin: 0; font-size: 13.2px; color: var(--muted); }
+
+    /* Optional Ideas + 3-Step Builder */
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .idea-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      background: #fcfefd;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
     }
-    .idea-card h3 { margin: 0 0 4px; font-size: 15.5px; }
-    .idea-line { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .idea-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .idea-line { font-size: 12.8px; color: var(--muted); margin: 3px 0; }
     .idea-line strong { color: var(--ink); }
     .idea-ex {
-      font-size: 12px;
+      font-size: 11.8px;
       background: #f2f8f4;
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       color: var(--ink);
     }
 
-    /* Step Roadmap */
-    .steps-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 11px;
-      margin-bottom: 18px;
-    }
-    .step-tile {
-      border-radius: 14px;
-      padding: 13px;
-      border: 1px solid var(--line);
-      background: #fcfefd;
-    }
-    .step-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .st1 .step-pill { background: var(--blue-soft); color: var(--blue); }
-    .st2 .step-pill { background: var(--amber-soft); color: #92400e; }
-    .st3 .step-pill { background: var(--violet-soft); color: var(--violet); }
-    .st4 .step-pill { background: var(--green-soft); color: var(--green-dark); }
-    .step-tile h3 { margin: 0 0 4px; font-size: 14.5px; }
-    .step-tile p { margin: 0; font-size: 12.8px; color: var(--muted); }
-
-    /* Interactive 3-Step Prompt Builder */
     .builder-box {
       border: 2px solid #bfe3ca;
       background: #f4fbf6;
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
     .builder-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 11px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .field label {
       display: block;
@@ -358,73 +485,62 @@
       font-size: 13.5px;
       color: var(--ink);
     }
-    .prompt-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
+    .prompt-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .ptab {
       border: 1.5px solid #bfd3c6;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 800;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .ptab.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
+    .ptab.active { background: var(--green); border-color: var(--green); color: #fff; }
     .prompt-panel {
       background: #fff;
       border: 1px solid #bfe3ca;
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
     }
-    .prompt-panel-hint {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--blue);
-      margin: 0 0 8px;
-    }
-    .prompt-pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.8px;
-      line-height: 1.52;
-      white-space: pre-wrap;
-      margin: 0 0 12px;
-      color: var(--ink);
-      background: #f8fbf9;
-      border: 1px solid #e1ece5;
-      border-radius: 9px;
-      padding: 11px;
-    }
+    .prompt-panel .prompt-pre { border-color: #d7e5dc; background: #f8fbf9; }
+    .prompt-panel-hint { font-size: 12.5px; font-weight: 700; color: var(--blue); margin: 0 0 8px; }
+
+    /* Buttons */
     .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn-primary {
       background: var(--green);
       color: #fff;
       border: none;
-      border-radius: 9px;
-      padding: 8px 15px;
+      border-radius: 10px;
+      padding: 9px 16px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
     }
     .btn-primary:hover { background: var(--green-dark); }
+    .btn-violet {
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-violet:hover { background: #5b21b6; }
     .btn-ghost {
       background: #fff;
       color: var(--green-dark);
       border: 1px solid #b5d5c1;
       border-radius: 9px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12.8px;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
@@ -432,10 +548,10 @@
     }
     .btn-ghost:hover { background: var(--green-soft); }
 
-    /* Bug Fix Cards */
+    /* Bug Fixes */
     .fix-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
     }
     .fix-card {
@@ -471,7 +587,7 @@
     }
     .check-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 9px;
     }
     .check-item {
@@ -499,6 +615,7 @@
     @media (max-width: 720px) {
       .demo-wrap { grid-template-columns: 1fr; }
       .game-stage { margin: 0 auto; }
+      .bubble { max-width: 100%; }
     }
     @media (max-width: 560px) {
       section.card-section, .hero { padding: 16px 14px; }
@@ -511,55 +628,80 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <a class="home-link" href="index.html?file=home.md" target="_top">← Home</a>
-        <span class="brand-title">AI HTML Game Builder · Class 6–9</span>
+        <span class="brand-title">Build HTML Games with AI</span>
       </div>
       <nav class="nav-pills">
-        <a href="#try-demo">1. Try Mini-Demo</a>
-        <a href="#game-ideas">2. Game Ideas</a>
-        <a href="#step-builder">3. 3-Step Builder</a>
-        <a href="#bug-fixes">4. Fix Bugs</a>
-        <a href="#checklist">5. Checklist</a>
+        <a href="#step1">Step 1: Try Game</a>
+        <a href="#step2">Step 2: Game Coach</a>
+        <a href="#step3">Step 3: Play in Studio</a>
+        <a href="#step4">Step 4: Ideas (Optional)</a>
+        <a href="#step5">Step 5: Fix Bugs</a>
+        <a href="#step6">Step 6: Check</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
+    <!-- HERO + TEACHER WELCOME -->
     <section class="hero">
-      <span class="badge">CLASS 6 – 9 · MAKE REAL LEARNING GAMES WITH AI &amp; HTML</span>
-      <h1>Build a REAL game that teaches — not just a boring quiz!</h1>
-      <p>
-        If you ask ChatGPT, Gemini, or Claude <em>“make a maths game”</em>, it usually gives you a <strong>quiz with buttons</strong>. If you ask for <em>“a space shooter”</em>, it gives you a <strong>fun game with no learning</strong>. Here is the secret to getting <strong>BOTH</strong> in one HTML file!
+      <span class="badge">CLASS 6 – 9 · BEGINNER-FRIENDLY STEP-BY-STEP LESSON</span>
+      <h1>Today, YOU will build your own computer game that helps you learn!</h1>
+      <p class="hero-intro">
+        Don't worry if you don't use a computer every day—you do <strong>not</strong> need to know coding to start! Just read slowly from <strong>Step 1 to Step 6</strong>. Whenever you get stuck, raise your hand and your teacher will help.
       </p>
+
+      <div class="teacher-welcome">
+        <h2>👩‍🏫 Teacher Welcome — What Are We Doing Today?</h2>
+        <ol>
+          <li><strong>First (2 mins):</strong> Play the small game in <strong>Step 1</strong> so you understand what a <em>real learning game</em> feels like.</li>
+          <li><strong>Next (5 mins):</strong> Copy our <strong>AI Game Coach</strong> message from <strong>Step 2</strong> and paste it into ChatGPT, Gemini, or Claude. AI will politely ask you simple questions about the game you want to make!</li>
+          <li><strong>Then (10–15 mins):</strong> Copy the game code AI gives you, paste it into <strong>HTML Studio</strong> (<strong>Step 3</strong>), and play your own game!</li>
+        </ol>
+      </div>
+
+      <div class="howto-strip">
+        <div class="howto-card">
+          <strong>1. How to Copy</strong>
+          Just click any <strong>“Copy”</strong> button on this page. (That works like <kbd>Ctrl</kbd>+<kbd>C</kbd>.)
+        </div>
+        <div class="howto-card">
+          <strong>2. How to Paste</strong>
+          Click inside the message box on the other tab, then press <kbd>Ctrl</kbd>+<kbd>V</kbd>.
+        </div>
+        <div class="howto-card">
+          <strong>3. How to Send</strong>
+          Press the <kbd>Enter</kbd> key on your keyboard—just like sending a chat message!
+        </div>
+      </div>
 
       <div class="compare-strip">
         <div class="cmp-card bad">
-          <span class="cmp-tag">❌ TOO BORING</span>
-          <h3>Just a Quiz</h3>
-          <p>“Solve 10 questions and get a score.” No moving, no dodging, no adventure.</p>
+          <span class="cmp-tag">❌ NOT THIS</span>
+          <h3>Just a Boring Quiz</h3>
+          <p>Only questions and buttons. No moving, dodging, or adventure.</p>
         </div>
         <div class="cmp-card bad">
-          <span class="cmp-tag">❌ NO LEARNING</span>
-          <h3>Just a Game</h3>
-          <p>Fun shooting or jumping, but players never use Maths, Science, or English.</p>
+          <span class="cmp-tag">❌ NOT THIS</span>
+          <h3>Only a Game (No Learning)</h3>
+          <p>Fun shooting or jumping, but zero Maths, Science, or English inside.</p>
         </div>
         <div class="cmp-card good">
-          <span class="cmp-tag">✅ THE SWEET SPOT</span>
-          <h3>Real Game + Learning Gate!</h3>
-          <p><strong>Play first</strong> (collect gems, blast meteors, dodge traps) → <strong>solve 1 quick question</strong> to unlock a door, activate a laser shield, or revive!</p>
+          <span class="cmp-tag">✅ OUR MAIN IDEA!</span>
+          <h3>Fun Game + Small Learning Moment</h3>
+          <p><strong>First play!</strong> (collect keys, shoot meteors, jump) → <strong>solve 1 question</strong> to unlock a door, get a power-up, or revive!</p>
         </div>
       </div>
     </section>
 
-    <!-- 1. TRY LIVE MINI-DEMO -->
-    <section class="card-section" id="try-demo">
-      <div class="sec-head">
-        <span class="sec-num">1</span>
-        <h2>Play This 15-Second Example First!</h2>
+    <!-- STEP 1: LIVE MINI-DEMO -->
+    <section class="card-section" id="step1">
+      <div class="step-badge-row">
+        <span class="step-tag">STEP 1 · DO THIS FIRST</span>
       </div>
-      <p class="sec-sub">
-        Move the explorer with <strong>Arrow Keys / WASD</strong> (or the buttons below). Collect all <strong>3 golden keys</strong>, then walk to the <strong>locked castle door</strong> to solve 1 question and escape!
+      <h2 class="sec-title">Play This Small Example (So You Can See Our Goal!)</h2>
+      <p class="teacher-tip">
+        <strong>Teacher says:</strong> Try this tiny game for 1 minute. Look at how the character moves FIRST, and the school question only shows up when you reach the locked door!
       </p>
 
       <div class="demo-wrap">
@@ -580,9 +722,12 @@
             <span class="hud-pill" id="hudKeys">🗝 Keys: 0 / 3</span>
             <span class="hud-pill" id="hudDoor">🚪 Door: Locked</span>
           </div>
-          <p style="margin:0 0 8px; font-size:14px;">
-            <strong>See how it feels?</strong> You actually <em>play a game</em> (exploring and collecting keys). The question only pops up at the exciting moment—<strong>unlocking the door!</strong>
-          </p>
+          <ol class="mini-steps">
+            <li>Use the <strong>Arrow Keys</strong> on your keyboard (or tap the <strong>↑ ↓ ← →</strong> buttons under the box).</li>
+            <li>Walk onto all <strong>3 golden keys</strong> (🗝) to pick them up.</li>
+            <li>Now walk to the <strong>brown door</strong> (🚪) at the top-right corner!</li>
+            <li>Answer <strong>1 quick question</strong> to unlock the door and win!</li>
+          </ol>
           <button type="button" class="btn-ghost" onclick="resetDemo()">↻ Restart Demo</button>
 
           <div class="gate-box" id="gateBox">
@@ -595,113 +740,159 @@
       </div>
     </section>
 
-    <!-- 2. GAME IDEAS -->
-    <section class="card-section" id="game-ideas">
-      <div class="sec-head">
-        <span class="sec-num">2</span>
-        <h2>Pick a “Game + Learning” Idea</h2>
+    <!-- STEP 2: MODULAR AI GAME COACH PROMPT -->
+    <section class="card-section" id="step2">
+      <div class="step-badge-row">
+        <span class="step-tag recommended">STEP 2 · EASIEST WAY (RECOMMENDED!)</span>
       </div>
+      <h2 class="sec-title">Start Your Friendly “AI Game Coach”</h2>
+      <p class="teacher-tip">
+        <strong>Teacher says:</strong> You do <strong>not</strong> need to write a big prompt yourself! Copy the purple box below and paste it into <strong>ChatGPT, Gemini, or Claude</strong>. AI already knows our main rule—<em>make a FUN game with a small learning moment inside</em>—and it will ask <strong>YOU</strong> simple questions one by one!
+      </p>
+
+      <div class="coach-box">
+        <p style="margin:0 0 8px; font-size:13.5px; font-weight:800; color:var(--violet);">
+          🧩 Optional Add-Ons (tick any extra helper rule you want):
+        </p>
+        <div class="coach-modules">
+          <label class="mod-check"><input type="checkbox" id="modSimple" checked onchange="renderCoachPrompt()" /> Use very simple English</label>
+          <label class="mod-check"><input type="checkbox" id="modTouch" checked onchange="renderCoachPrompt()" /> Add on-screen arrow buttons</label>
+          <label class="mod-check"><input type="checkbox" id="modOneByOne" checked onchange="renderCoachPrompt()" /> Ask me only 1 question at a time</label>
+          <label class="mod-check"><input type="checkbox" id="modCheckAns" checked onchange="renderCoachPrompt()" /> Double-check every answer &amp; add hints</label>
+        </div>
+
+        <pre class="prompt-pre" id="coachPrompt"></pre>
+
+        <div class="btn-row">
+          <button type="button" class="btn-violet" onclick="copyText('coachPrompt', this)">📋 Copy Game Coach Prompt</button>
+          <a class="btn-ghost" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+          <a class="btn-ghost" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a>
+          <a class="btn-ghost" href="https://claude.ai" target="_blank" rel="noopener noreferrer">Open Claude ↗</a>
+        </div>
+
+        <div class="preview-chat">
+          <p class="preview-chat-title">👀 What will happen when you paste it? (Example chat)</p>
+          <div class="chat-list">
+            <div class="bubble ai"><b>AI Game Coach</b>Hi! Let's build a super fun learning game together! First: <strong>which class are you in?</strong></div>
+            <div class="bubble you"><b>You reply</b>Class 7</div>
+            <div class="bubble ai"><b>AI Game Coach</b>Nice! Which <strong>subject and chapter</strong> do you want inside your game? (For example: Simple Equations, Fractions, or Cell Structure.)</div>
+            <div class="bubble you"><b>You reply</b>Maths, Simple Equations</div>
+            <div class="bubble ai"><b>AI Game Coach</b>Fun! What kind of game sounds coolest? (1) 🏰 Kingdom artifact hunt, (2) 🚀 Space shooter, or (3) 🏃 Maze escape?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: HOW TO RUN IT IN HTML STUDIO -->
+    <section class="card-section" id="step3">
+      <div class="step-badge-row">
+        <span class="step-tag">STEP 3 · PLAY YOUR OWN GAME!</span>
+      </div>
+      <h2 class="sec-title">How to Open &amp; Play the Code AI Gives You</h2>
+      <p class="teacher-tip">
+        <strong>Teacher says:</strong> When AI finishes writing your game, you will see a box full of strange-looking words (that is <strong>HTML code</strong>). Don't be scared of it—you don't have to read every line! Just copy it into <strong>HTML Studio</strong> to watch your game come alive.
+      </p>
+
+      <div class="run-steps">
+        <div class="run-card">
+          <span class="run-num">1</span>
+          <h3>Copy the Code</h3>
+          <p>At the top-right corner of AI's code box, click the small <strong>“Copy code”</strong> button.</p>
+        </div>
+        <div class="run-card">
+          <span class="run-num">2</span>
+          <h3>Open HTML Studio</h3>
+          <p>Click <a href="https://htmlstudio.technikh.com/" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark); font-weight:800;">htmlstudio.technikh.com ↗</a> in a new tab and click <strong>+ New</strong>.</p>
+        </div>
+        <div class="run-card">
+          <span class="run-num">3</span>
+          <h3>Paste &amp; Play!</h3>
+          <p>Click inside the big white editor box and press <kbd>Ctrl</kbd>+<kbd>V</kbd>. Your playable game appears right beside it!</p>
+        </div>
+        <div class="run-card">
+          <span class="run-num">4</span>
+          <h3>Go Back &amp; Upgrade!</h3>
+          <p>Did it work? Go back to your AI chat and say: <em>“It works! Now add my learning question!”</em> (AI adds Step 2!)</p>
+        </div>
+      </div>
+      <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">
+        Need picture help for saving in HTML Studio? Ask your teacher or open the <a href="index.html?file=html-studio-guide.md" target="_top" style="color:var(--green-dark); font-weight:700;">HTML Studio Picture Guide</a>.
+      </p>
+    </section>
+
+    <!-- STEP 4: OPTIONAL IDEAS & 3-STEP BUILDER -->
+    <section class="card-section" id="step4">
+      <div class="step-badge-row">
+        <span class="step-tag optional">STEP 4 · OPTIONAL (FOR EXTRA IDEAS OR MORE CONTROL)</span>
+      </div>
+      <h2 class="sec-title">Want to Pick Your Exact Game Idea Yourself?</h2>
       <p class="sec-sub">
-        Click <strong>Use This Idea →</strong> on any card to load it straight into the 3-Step Prompt Builder below!
+        If you already finished Step 2 or want to design a game without waiting for AI's questions, tap any idea card below—or use the 3-step custom builder!
       </p>
 
       <div class="ideas-grid">
         <article class="idea-card">
           <div>
             <h3>🏰 Kingdom Artifact Quest</h3>
-            <p class="idea-line"><strong>Game:</strong> Explore castle rooms, dodge guards, collect 3 artifacts.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> Solve 1 question to <em>unlock the exit door</em> to the next level.</p>
-            <div class="idea-ex">Good for: Factors &amp; Primes, Simple Equations, History dates</div>
+            <p class="idea-line"><strong>Game:</strong> Collect 3 artifacts &amp; dodge castle guards.</p>
+            <p class="idea-line"><strong>Learning:</strong> Solve 1 Q to <em>unlock the exit door</em>.</p>
+            <div class="idea-ex">Factors &amp; Primes, Simple Equations, History</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('kingdom', 'door')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('kingdom', 'door')">Load in Builder →</button>
         </article>
 
         <article class="idea-card">
           <div>
             <h3>🚀 Galaxy Shooter</h3>
-            <p class="idea-line"><strong>Game:</strong> Move a spaceship, shoot asteroids, dodge enemy lasers.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> Grab a glowing crate → solve 1 question to <em>activate Shield / Triple Laser!</em></p>
-            <div class="idea-ex">Good for: Integers, Square &amp; Cube Roots, Fractions</div>
+            <p class="idea-line"><strong>Game:</strong> Blast asteroids &amp; grab glowing crates.</p>
+            <p class="idea-line"><strong>Learning:</strong> Solve 1 Q to <em>activate Laser / Shield!</em></p>
+            <div class="idea-ex">Integers, Square/Cube Roots, Fractions</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('shooter', 'powerup')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('shooter', 'powerup')">Load in Builder →</button>
         </article>
 
         <article class="idea-card">
           <div>
             <h3>🏃 Maze Escape</h3>
-            <p class="idea-line"><strong>Game:</strong> Navigate a wall maze, pick up coins, outrun a patrolling robot.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> Reach a locked bridge/gate → solve 1 question to <em>open it</em>.</p>
-            <div class="idea-ex">Good for: Coordinates, Ratios, Grammar / Vocabulary</div>
+            <p class="idea-line"><strong>Game:</strong> Find coins &amp; outrun a robot in a maze.</p>
+            <p class="idea-line"><strong>Learning:</strong> Solve 1 Q to <em>lower the locked bridge</em>.</p>
+            <div class="idea-ex">Coordinates, Ratios, Grammar</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('maze', 'bridge')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('maze', 'bridge')">Load in Builder →</button>
         </article>
 
         <article class="idea-card">
           <div>
             <h3>🏎️ Turbo Road Racer</h3>
-            <p class="idea-line"><strong>Game:</strong> Switch lanes, dodge traffic cones, collect fuel cans.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> Hit a Nitro Pad → solve 1 fast question for <em>Super Speed Boost!</em></p>
-            <div class="idea-ex">Good for: Mental Maths, LCM/HCF, Units &amp; Speed</div>
+            <p class="idea-line"><strong>Game:</strong> Dodge traffic cones &amp; grab fuel coins.</p>
+            <p class="idea-line"><strong>Learning:</strong> Hit Nitro Pad → solve 1 Q for <em>Super Speed!</em></p>
+            <div class="idea-ex">Mental Maths, LCM/HCF, Speed &amp; Units</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('racer', 'powerup')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('racer', 'powerup')">Load in Builder →</button>
         </article>
 
         <article class="idea-card">
           <div>
             <h3>🐸 Sky / Lava Jumper</h3>
-            <p class="idea-line"><strong>Game:</strong> Jump between moving platforms and grab stars without falling.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> If you fall, solve 1 checkpoint question to <em>revive with +1 life!</em></p>
-            <div class="idea-ex">Good for: Science Cells, Acids/Bases, HTML Tags</div>
+            <p class="idea-line"><strong>Game:</strong> Jump across moving platforms for stars.</p>
+            <p class="idea-line"><strong>Learning:</strong> If you fall, solve 1 Q to <em>revive (+1 heart)!</em></p>
+            <div class="idea-ex">Cells, Acids/Bases, HTML Tags</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('jumper', 'revive')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('jumper', 'revive')">Load in Builder →</button>
         </article>
 
         <article class="idea-card">
           <div>
             <h3>🐉 Boss Battle Arena</h3>
-            <p class="idea-line"><strong>Game:</strong> Move around the arena, dodge fireballs, charge your energy bar.</p>
-            <p class="idea-line"><strong>Learning Gate:</strong> When charged, solve 1 question to <em>fire a Mega Attack!</em></p>
-            <div class="idea-ex">Good for: Factorisation, Polynomials, Newton's Laws</div>
+            <p class="idea-line"><strong>Game:</strong> Dodge fireballs &amp; charge your energy bar.</p>
+            <p class="idea-line"><strong>Learning:</strong> Solve 1 Q to <em>fire a Mega Attack!</em></p>
+            <div class="idea-ex">Factorisation, Polynomials, Force &amp; Motion</div>
           </div>
-          <button type="button" class="btn-ghost" onclick="pickIdea('boss', 'boss')">Use This Idea →</button>
+          <button type="button" class="btn-ghost" onclick="pickIdea('boss', 'boss')">Load in Builder →</button>
         </article>
       </div>
-    </section>
 
-    <!-- 3. STEP-BY-STEP BUILDER -->
-    <section class="card-section" id="step-builder">
-      <div class="sec-head">
-        <span class="sec-num">3</span>
-        <h2>Build Your Full Game in 3 Easy Steps (Don't Ask All at Once!)</h2>
-      </div>
-      <p class="sec-sub">
-        <strong>Pro tip:</strong> Never dump everything into one giant prompt—AI gets messy! Send <strong>Prompt 1 → Test in HTML Studio → Prompt 2 → Test → Prompt 3</strong> in the <em>same</em> chat!
-      </p>
-
-      <div class="steps-row">
-        <div class="step-tile st1">
-          <span class="step-pill">STEP 1 · PLAYABLE GAME</span>
-          <h3>Make the game fun first</h3>
-          <p>Ask for movement, goals, obstacles, and score — <em>no quiz yet</em>. Paste &amp; play in HTML Studio!</p>
-        </div>
-        <div class="step-tile st2">
-          <span class="step-pill">STEP 2 · LEARNING GATE</span>
-          <h3>Attach your topic!</h3>
-          <p>Pause the game at a fun moment (door, power-up, revive) and pop up 1 question from your chapter.</p>
-        </div>
-        <div class="step-tile st3">
-          <span class="step-pill">STEP 3 · POLISH</span>
-          <h3>Add levels &amp; checks</h3>
-          <p>Add 3 levels, clear Restart button, sound/visual effects, and verify every answer key.</p>
-        </div>
-        <div class="step-tile st4">
-          <span class="step-pill">STEP 4 · TEST &amp; SHARE</span>
-          <h3>Save in HTML Studio</h3>
-          <p>Play it yourself, fix bugs, save to your school cloud, and share with friends!</p>
-        </div>
-      </div>
-
-      <div class="builder-box">
+      <div class="builder-box" id="customBuilder">
         <div class="builder-grid">
           <div class="field">
             <label for="bGenre">1. Game Type</label>
@@ -718,10 +909,10 @@
             <label for="bTrigger">2. Where Learning Happens</label>
             <select id="bTrigger" onchange="renderPrompts()">
               <option value="door" selected>🚪 Unlock the exit door</option>
-              <option value="powerup">⚡ Activate a power-up (Shield / Laser / Nitro)</option>
+              <option value="powerup">⚡ Activate a power-up</option>
               <option value="revive">❤️ Revive / win an extra life</option>
-              <option value="bridge">🌉 Lower a bridge / open shortcut</option>
-              <option value="boss">⚔️ Fire a Mega Attack at the boss</option>
+              <option value="bridge">🌉 Lower a bridge / shortcut</option>
+              <option value="boss">⚔️ Fire a Mega Attack at boss</option>
             </select>
           </div>
           <div class="field">
@@ -734,13 +925,13 @@
             </select>
           </div>
           <div class="field">
-            <label for="bTopic">4. Subject &amp; Topic (type yours!)</label>
+            <label for="bTopic">4. Subject &amp; Topic</label>
             <input type="text" id="bTopic" value="Factorisation &amp; Common Factors" oninput="renderPrompts()" />
           </div>
           <div class="field">
             <label for="bControls">5. Controls</label>
             <select id="bControls" onchange="renderPrompts()">
-              <option value="both" selected>Arrow Keys / WASD + On-Screen Buttons</option>
+              <option value="both" selected>Arrow Keys + On-Screen Buttons</option>
               <option value="keys">Arrow Keys / WASD + Spacebar</option>
               <option value="mouse">Mouse / Touch</option>
             </select>
@@ -756,7 +947,7 @@
         </div>
 
         <div class="prompt-tabs" id="promptTabs">
-          <button type="button" class="ptab active" data-step="1" onclick="selectStep(1, this)">Prompt 1: Build the Game</button>
+          <button type="button" class="ptab active" data-step="1" onclick="selectStep(1, this)">Prompt 1: Game Only</button>
           <button type="button" class="ptab" data-step="2" onclick="selectStep(2, this)">Prompt 2: Add Learning Gate</button>
           <button type="button" class="ptab" data-step="3" onclick="selectStep(3, this)">Prompt 3: Polish &amp; Check</button>
         </div>
@@ -766,23 +957,19 @@
           <pre class="prompt-pre" id="promptOutput"></pre>
           <div class="btn-row">
             <button type="button" class="btn-primary" onclick="copyText('promptOutput', this)">📋 Copy This Prompt</button>
-            <a class="btn-ghost" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
-            <a class="btn-ghost" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
-            <a class="btn-ghost" href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude ↗</a>
-            <a class="btn-ghost" href="https://htmlstudio.technikh.com/" target="_blank" rel="noopener noreferrer">HTML Studio ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. BUG FIX PROMPTS -->
-    <section class="card-section" id="bug-fixes">
-      <div class="sec-head">
-        <span class="sec-num">4</span>
-        <h2>Something Broke? Copy a Quick Fix Prompt!</h2>
+    <!-- STEP 5: BUG FIXES -->
+    <section class="card-section" id="step5">
+      <div class="step-badge-row">
+        <span class="step-tag">STEP 5 · IF SOMETHING GOES WRONG</span>
       </div>
-      <p class="sec-sub">
-        Every game maker hits small bugs! Reply inside the <strong>same AI chat</strong> with one of these short fixes—no need to start over.
+      <h2 class="sec-title">Don't Worry About Bugs — Just Paste a Quick Fix!</h2>
+      <p class="teacher-tip">
+        <strong>Teacher says:</strong> Even real game programmers fix bugs every day! If your game acts weird, go back to the <strong>same AI chat</strong>, copy the matching fix below, and press <kbd>Enter</kbd>.
       </p>
 
       <div class="fix-grid">
@@ -795,21 +982,21 @@
         </div>
         <div class="fix-card">
           <div>
-            <h3>⏸ “Game keeps killing me during the question!”</h3>
+            <h3>⏸ “Game keeps hitting me during the question!”</h3>
             <div class="mini-prompt" id="fx2">Pause all enemies, timers, and movement while the question popup is open. Resume the game smoothly right after I answer (with 2 seconds of safety shield). Return the complete HTML file.</div>
           </div>
           <button type="button" class="btn-ghost" onclick="copyText('fx2', this)">📋 Copy Fix</button>
         </div>
         <div class="fix-card">
           <div>
-            <h3>↕️ “Arrow keys scroll the webpage!”</h3>
+            <h3>↕️ “Arrow keys move the webpage instead!”</h3>
             <div class="mini-prompt" id="fx3">Add event.preventDefault() for ArrowUp, ArrowDown, ArrowLeft, ArrowRight, and Spacebar while playing so the page does not scroll. Also keep the Restart button working cleanly. Return the complete HTML file.</div>
           </div>
           <button type="button" class="btn-ghost" onclick="copyText('fx3', this)">📋 Copy Fix</button>
         </div>
         <div class="fix-card">
           <div>
-            <h3>🧱 “Player walks through walls / off screen!”</h3>
+            <h3>🧱 “My character walks through walls!”</h3>
             <div class="mini-prompt" id="fx4">Keep the player inside the canvas boundaries and block movement through solid walls. Check collisions clearly before updating the player's position. Return the complete HTML file.</div>
           </div>
           <button type="button" class="btn-ghost" onclick="copyText('fx4', this)">📋 Copy Fix</button>
@@ -817,42 +1004,42 @@
       </div>
     </section>
 
-    <!-- 5. FINAL CHECKLIST -->
-    <section class="card-section" id="checklist">
-      <div class="sec-head">
-        <span class="sec-num">5</span>
-        <h2>Before You Share Your Game (Quick Check)</h2>
+    <!-- STEP 6: CHECKLIST -->
+    <section class="card-section" id="step6">
+      <div class="step-badge-row">
+        <span class="step-tag">STEP 6 · FINISH &amp; SHOW YOUR FRIEND!</span>
       </div>
+      <h2 class="sec-title">Quick Check Before You Call Your Teacher</h2>
+      <p class="sec-sub">Tap each box once you test it in your own game!</p>
       <span class="check-progress" id="checkProgress">0 of 6 checks complete</span>
       <div class="check-grid" id="finalChecks">
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>1. Fun even without questions</strong><span>Moving, dodging, or collecting feels exciting on its own.</span></div></label>
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>2. Pauses during questions</strong><span>Enemies/timers wait while you read and think.</span></div></label>
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>3. Helpful feedback if wrong</strong><span>Gives a short hint so players learn instead of getting stuck.</span></div></label>
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>4. Every answer is checked!</strong><span>AI can make mistakes—verify every question with your book.</span></div></label>
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>5. Clean Restart button</strong><span>Resets score, lives, keys, and level properly.</span></div></label>
-        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>6. Saved in HTML Studio</strong><span>Test the full single HTML file and save it to your school cloud!</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>1. Fun to play first</strong><span>You can move, dodge, shoot, or collect items.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>2. Pauses during questions</strong><span>Enemies/timers wait while you read the question.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>3. Gives a helpful hint</strong><span>Wrong answers teach you instead of ending the game.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>4. Every answer is RIGHT!</strong><span>Check every question with your school notebook.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>5. Restart works cleanly</strong><span>Score, lives, keys, and level go back to start.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecks()" /><div><strong>6. Saved in HTML Studio</strong><span>Saved to your school cloud so you can play next time!</span></div></label>
       </div>
     </section>
 
     <p class="footer-note">
-      Need help pasting code? See <a href="index.html?file=html-studio-guide.md" target="_top" style="color:var(--green-dark); font-weight:700;">HTML Studio Guide</a> ·
-      Want more prompting tricks? See <a href="index.html?file=prompt-engineering-for-students.html" target="_top" style="color:var(--green-dark); font-weight:700;">Student Prompt Guide</a>
+      Need help using AI? See <a href="index.html?file=prompt-engineering-for-students.html" target="_top" style="color:var(--green-dark); font-weight:700;">Ask AI Better: Student Prompt Guide</a> ·
+      Need help saving? See <a href="index.html?file=html-studio-guide.md" target="_top" style="color:var(--green-dark); font-weight:700;">HTML Studio Guide</a>
     </p>
   </main>
 
   <script>
     // =====================================
-    // 1. LIVE MINI-GAME DEMO (Kingdom Keys + Door Gate)
+    // 1. LIVE MINI-GAME DEMO
     // =====================================
     const canvas = document.getElementById("miniGame");
     const ctx = canvas.getContext("2d");
-    const TILE = 40; // 8 x 6 grid
+    const TILE = 40;
     const COLS = 8, ROWS = 6;
-
     const WALLS = new Set(["2,1","2,2","5,3","5,4","3,4"]);
     const DEMO_QUESTIONS = [
       { q: "Which number is a prime number?", opts: ["9", "11", "15"], ans: 1, hint: "Check which number has only 2 factors (1 and itself)." },
-      { q: "What is LCM(4, 6)?", opts: ["6", "12", "24"], ans: 1, hint: "Multiples of 4: 4,8,12... Multiples of 6: 6,12..." },
+      { q: "What is LCM(4, 6)?", opts: ["6", "12", "24"], ans: 1, hint: "Multiples of 4: 4, 8, 12… Multiples of 6: 6, 12…" },
       { q: "Solve: 2x + 4 = 10. What is x?", opts: ["3", "4", "7"], ans: 0, hint: "Subtract 4 from 10 first, then divide by 2." }
     ];
 
@@ -887,8 +1074,6 @@
 
     function drawDemo() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Checker floor
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           ctx.fillStyle = (r + c) % 2 === 0 ? "#ecfdf5" : "#dcfce7";
@@ -901,8 +1086,6 @@
           }
         }
       }
-
-      // Door at (7, 0)
       ctx.fillStyle = doorOpen ? "#16a34a" : "#b45309";
       ctx.fillRect(7 * TILE + 4, 4, TILE - 8, TILE - 8);
       ctx.font = "22px sans-serif";
@@ -910,18 +1093,13 @@
       ctx.textBaseline = "middle";
       ctx.fillText(doorOpen ? "✨" : "🚪", 7 * TILE + 20, 21);
 
-      // Keys
       keys.forEach((k) => {
-        if (!k.taken) {
-          ctx.fillText("🗝", k.x * TILE + 20, k.y * TILE + 21);
-        }
+        if (!k.taken) ctx.fillText("🗝", k.x * TILE + 20, k.y * TILE + 21);
       });
-
-      // Player
       ctx.fillText(won ? "🎉" : "🧑‍🚀", player.x * TILE + 20, player.y * TILE + 21);
 
       if (won) {
-        ctx.fillStyle = "rgba(22, 107, 71, 0.88)";
+        ctx.fillStyle = "rgba(22, 107, 71, 0.9)";
         ctx.fillRect(24, 88, 272, 64);
         ctx.fillStyle = "#fff";
         ctx.font = "bold 16px sans-serif";
@@ -937,14 +1115,11 @@
       const ny = player.y + dy;
       if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return;
       if (WALLS.has(`${nx},${ny}`)) return;
-
       player.x = nx;
       player.y = ny;
 
       keys.forEach((k) => {
-        if (!k.taken && k.x === player.x && k.y === player.y) {
-          k.taken = true;
-        }
+        if (!k.taken && k.x === player.x && k.y === player.y) k.taken = true;
       });
 
       if (player.x === 7 && player.y === 0) {
@@ -1021,37 +1196,60 @@
     });
 
     // =====================================
-    // 2. 3-STEP INTERACTIVE PROMPT BUILDER
+    // 2. MODULAR AI GAME COACH PROMPT
+    // =====================================
+    function renderCoachPrompt() {
+      const simple = document.getElementById("modSimple").checked;
+      const touch = document.getElementById("modTouch").checked;
+      const oneByOne = document.getElementById("modOneByOne").checked;
+      const checkAns = document.getElementById("modCheckAns").checked;
+
+      const askRule = oneByOne
+        ? "Ask me ONLY 1 short question at a time and wait for my reply before asking the next."
+        : "Ask me these short questions in a simple numbered list and wait for my reply.";
+
+      const extras = [];
+      if (simple) extras.push("- Use very simple English suitable for Class 6–9 students.");
+      if (touch) extras.push("- Include both keyboard (Arrow Keys / WASD, preventing page scroll) AND simple on-screen touch/click buttons.");
+      if (checkAns) extras.push("- Double-check every school question and answer, show a short helpful hint if the player answers wrong, and put the Answer Key in a comment at the top of the code.");
+
+      const prompt =
+`You are my friendly Game Design Coach helping me build a single-file HTML game that works offline in HTML Studio (no external libraries).
+
+MAIN IDEA (VERY IMPORTANT):
+My game must be BOTH fun to play AND help me learn a school topic.
+- Do NOT make a boring quiz app with only buttons.
+- Do NOT make a game with zero learning.
+- First make it a REAL playable game (moving, dodging, collecting, jumping, or shooting on an HTML5 canvas).
+- Then put a small "Learning Gate" inside the fun gameplay — for example: collect artifacts then solve 1 question to unlock the door, OR grab a glowing crate and solve 1 question to activate a laser/shield power-up, OR solve 1 question to revive.
+
+HOW TO START:
+${askRule}
+Ask me about:
+1. Which class I am in (Class 6, 7, 8, or 9).
+2. Which subject and chapter/topic I want to practice.
+3. What kind of fun game I want to make (offer 3 simple ideas like Kingdom Quest, Galaxy Shooter, or Maze Escape if I'm unsure).
+4. Where I want the learning question to appear (locked door, power-up, revive, bridge, or boss attack).
+
+BUILD IT IN 2 SMALL STEPS:
+- Step 1: After I answer, build the FUN playable game FIRST (with Start, score, lives, Restart, and solid collisions) so I can test it in HTML Studio.
+- Step 2: After I say "It works!", keep the same gameplay and add the paused Learning Gate with my school topic.${extras.length ? "\n\nEXTRA RULES:\n" + extras.join("\n") : ""}`;
+
+      document.getElementById("coachPrompt").textContent = prompt;
+    }
+
+    // =====================================
+    // 3. OPTIONAL 3-STEP BUILDER
     // =====================================
     let activeStep = 1;
-
     const GENRE_INFO = {
-      kingdom: {
-        label: "Kingdom Artifact Quest",
-        gameplay: "top-down castle adventure where the player moves around rooms, avoids patrolling guards, collects 3 glowing artifacts, and reaches a locked castle door"
-      },
-      shooter: {
-        label: "Galaxy Shooter",
-        gameplay: "space shooter where the player steers a ship, shoots incoming asteroids and enemy drones, dodges hits, and collects floating power-up crates"
-      },
-      maze: {
-        label: "Maze Escape",
-        gameplay: "maze escape game where the player navigates corridors, collects coins, avoids a patrolling robot, and heads toward a locked exit gate"
-      },
-      racer: {
-        label: "Turbo Road Racer",
-        gameplay: "top-down lane racing game where the player dodges cones/cars, collects fuel coins, and hits glowing Nitro Pads for speed boosts"
-      },
-      jumper: {
-        label: "Sky / Lava Jumper",
-        gameplay: "platform jumper game where the player leaps between platforms, collects stars, and avoids falling into lava"
-      },
-      boss: {
-        label: "Boss Battle Arena",
-        gameplay: "arena action game where the player moves around, dodges boss fireballs, collects energy orbs to fill a charge bar, and fights a boss with a health bar"
-      }
+      kingdom: { label: "Kingdom Artifact Quest", gameplay: "top-down castle adventure where the player moves around rooms, avoids patrolling guards, collects 3 glowing artifacts, and reaches a locked castle door" },
+      shooter: { label: "Galaxy Shooter", gameplay: "space shooter where the player steers a ship, shoots incoming asteroids and enemy drones, dodges hits, and collects floating power-up crates" },
+      maze: { label: "Maze Escape", gameplay: "maze escape game where the player navigates corridors, collects coins, avoids a patrolling robot, and heads toward a locked exit gate" },
+      racer: { label: "Turbo Road Racer", gameplay: "top-down lane racing game where the player dodges cones/cars, collects fuel coins, and hits glowing Nitro Pads for speed boosts" },
+      jumper: { label: "Sky / Lava Jumper", gameplay: "platform jumper game where the player leaps between platforms, collects stars, and avoids falling into lava" },
+      boss: { label: "Boss Battle Arena", gameplay: "arena action game where the player moves around, dodges boss fireballs, collects energy orbs to fill a charge bar, and fights a boss with a health bar" }
     };
-
     const TRIGGER_INFO = {
       door: "when the player collects all artifacts and touches the locked exit door, pause the game and pop up 1 question to unlock the door",
       powerup: "when the player picks up a glowing power-up crate (or Nitro Pad), pause the game and pop up 1 question — answering right activates Shield / Triple Laser / Super Nitro for 10 seconds",
@@ -1059,7 +1257,6 @@
       bridge: "when the player reaches a locked bridge or gate, pause the game and pop up 1 question to lower the bridge / open the shortcut",
       boss: "when the player's energy bar hits 100%, pause the game and pop up 1 question — answering right fires a Mega Attack that removes a big chunk of the boss's health"
     };
-
     const CONTROL_INFO = {
       both: "Arrow Keys / WASD (with preventDefault so the page never scrolls) AND simple on-screen touch/click buttons",
       keys: "Arrow Keys / WASD and Spacebar (with preventDefault so the page never scrolls)",
@@ -1070,7 +1267,7 @@
       document.getElementById("bGenre").value = genre;
       document.getElementById("bTrigger").value = trigger;
       renderPrompts();
-      document.getElementById("step-builder").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("customBuilder").scrollIntoView({ behavior: "smooth" });
     }
 
     function selectStep(step, btn) {
@@ -1081,22 +1278,18 @@
     }
 
     function renderPrompts() {
-      const genreKey = document.getElementById("bGenre").value;
-      const trigKey = document.getElementById("bTrigger").value;
+      const g = GENRE_INFO[document.getElementById("bGenre").value];
+      const trig = TRIGGER_INFO[document.getElementById("bTrigger").value];
       const cls = document.getElementById("bClass").value;
       const topic = document.getElementById("bTopic").value.trim() || "my chapter";
-      const ctrlKey = document.getElementById("bControls").value;
+      const ctrl = CONTROL_INFO[document.getElementById("bControls").value];
       const levels = document.getElementById("bLevels").value;
-
-      const g = GENRE_INFO[genreKey];
-      const trig = TRIGGER_INFO[trigKey];
-      const ctrl = CONTROL_INFO[ctrlKey];
 
       const hintEl = document.getElementById("panelHint");
       const outEl = document.getElementById("promptOutput");
 
       if (activeStep === 1) {
-        hintEl.textContent = "Send this FIRST to build a genuinely fun game! Paste it into HTML Studio and play before moving to Prompt 2.";
+        hintEl.textContent = "Paste this FIRST to build a fun game! Test in HTML Studio before moving to Prompt 2.";
         outEl.textContent =
 `Build a complete, fun, single-file offline HTML game (HTML5 canvas + embedded CSS and JavaScript, no external libraries).
 Game: ${g.label} — a ${g.gameplay}.
@@ -1105,7 +1298,7 @@ Include: clear start screen, score, lives, simple cartoon/emoji graphics, solid 
 IMPORTANT: Do NOT add any quiz or questions yet — make the gameplay fun by itself first!
 Return one complete HTML file I can paste into HTML Studio.`;
       } else if (activeStep === 2) {
-        hintEl.textContent = "After testing Step 1, paste this into the SAME AI chat to connect your school topic to the game!";
+        hintEl.textContent = "After testing Step 1, paste this in the SAME AI chat to connect your school topic!";
         outEl.textContent =
 `Great! Now keep ALL the fun gameplay and add a Learning Gate for ${cls} students on "${topic}".
 Learning rule: Do NOT turn this into a quiz app! Keep playing normally, and ONLY ${trig}.
@@ -1117,7 +1310,7 @@ Requirements:
 - Double-check every single question and answer mathematically/factually, and list the Answer Key in a code comment at the top.
 Return the updated complete single HTML file.`;
       } else {
-        hintEl.textContent = "Optional Step 3 — paste in the SAME chat to polish your game before sharing!";
+        hintEl.textContent = "Optional Step 3 — paste in the SAME chat to polish your game!";
         outEl.textContent =
 `Awesome! Now polish this ${cls} "${g.label}" HTML game:
 1. Make sure each level feels slightly more exciting than the previous one.
@@ -1161,6 +1354,7 @@ Return the final complete HTML file plus a 3-line summary of the questions you u
     }
 
     resetDemo();
+    renderCoachPrompt();
     renderPrompts();
   </script>
 </body>
