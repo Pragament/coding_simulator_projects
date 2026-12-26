@@ -34,6 +34,7 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 | **[Design Offline Educational Board & Card Games](?file=offline-educational-game-design.html)** | Easy interactive guide with Rule Sheet builder, 3 Class 8 student-made games (+ Answer Keys), 4 sample PDFs & competition rubric |
 | **[Python Lab Activities: Classes 6, 7 & 8](?file=python-lab-activities-classes-6-8.md)** | Class-wise programming exercises for independent practice |
 | **[HTML Studio: Create, Save & Share Webpages](?file=html-studio-guide.md)** | Paste AI-generated HTML, preview your page, save to your school cloud, and share a link or QR code |
+| **[Build Learning Games in HTML with AI (Class 6–9)](?file=ai-html-game-builder.html)** | Step-by-step guide + live mini-demo + 3-step prompt builder for making real HTML games (Kingdom, Galaxy Shooter, Maze) that teach! |
 | **[Ask AI Better: Student Prompt Guide](?file=prompt-engineering-for-students.html)** | Step-by-step interactive guide with class-wise school examples for using ChatGPT & AI |
 | **[Prompt Engineering: Quick Guide & TLM Prompts](?file=prompt-engineering-tlm.md)** | Copy prompts, choose Class 6–9 HTML or Telangana SCERT math topics, and create teaching materials |
 | **[Class 6 Math: Block Coding](https://edulabs.technikh.com/activities/6/mathematics/factors-and-multiples/math-blocks/index.html)** | Explore factors and multiples using block coding |
